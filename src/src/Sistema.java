@@ -44,31 +44,96 @@ public class Sistema {
 		
 	}
 	
-	ArrayList<Usuario> buscarUsuarioPorId() {
+	ArrayList<Usuario> buscarUsuarioPorId(ArrayList<Usuario> l) {
+		Scanner s = new Scanner(System.in);
+		ArrayList<Usuario> r = new ArrayList<Usuario>();
+		System.out.println("Digite o id do(s) usuário(s) pra ser pesquisado ");
+		int indice = s.nextInt();
+		for(int i = 0; i<l.size(); i++) {
+			if (l.get(i).id == indice) {
+				r.add(l.get(i));
+			}
+		}
+		
+		return r;
 		
 	}
 	
-	ArrayList<Usuario> buscarUsuarioPorNome() {
+	ArrayList<Usuario> buscarUsuarioPorNome(ArrayList<Usuario> l) {
+		Scanner s = new Scanner(System.in);
+		ArrayList<Usuario> r = new ArrayList<Usuario>();
+		System.out.println("Digite o nome do(s) usuário(s) pra ser pesquisado ");
+		String nome = s.nextLine();
+		for(int i = 0; i<l.size(); i++) {
+			if (l.get(i).nome == nome) {
+				r.add(l.get(i));
+			}
+		}
+		
+		return r;
 		
 	}
 	
-	ArrayList<Livro> buscarLivroPorCodigo() {
+	ArrayList<Livro> buscarLivroPorCodigo(ArrayList<Livro> l) {
+		Scanner s = new Scanner(System.in);
+		ArrayList<Livro> r = new ArrayList<Livro>();
+		System.out.println("Digite o codigo do(s) livro(s) pra ser pesquisado ");
+		int codigo = s.nextInt();
+		for(int i = 0; i<l.size(); i++) {
+			if (l.get(i).codigo == codigo) {
+				r.add(l.get(i));
+			}
+		}
+		
+		return r;
 		
 	}
 	
-	ArrayList<Livro> buscarLivroPorAutor() {
+	ArrayList<Livro> buscarLivroPorAutor(ArrayList<Livro> l) {
+		Scanner s = new Scanner(System.in);
+		ArrayList<Livro> r = new ArrayList<Livro>();
+		System.out.println("Digite o nome do autor do(s) livro(s) pra ser pesquisado ");
+		String autor = s.nextLine();
+		for(int i = 0; i<l.size(); i++) {
+			if (l.get(i).autor == autor) {
+				r.add(l.get(i));
+			}
+		}
+		
+		return r;
 		
 	}
 	
-	void livrosCadastrados() {
-		
+	void livrosCadastrados(ArrayList<Livro> l) {
+		for (int i=0; i<l.size(); i++) {
+			System.out.println("O codigo do livro é " + l.get(i).codigo);
+			System.out.println("O titulo do livro é " + l.get(i).titulo);
+			System.out.println("O autor do livro é " + l.get(i).autor);
+			System.out.println("O ano do livro é " + l.get(i).ano);
+			System.out.println("O livro ser disponivel é " + l.get(i).disponivel);
+		}
 	}
 	
-	void livrosDisponiveis() {
-		
+	void livrosDisponiveis(ArrayList<Livro> l) {
+		for (int i=0; i<l.size(); i++) {
+			if (l.get(i).disponivel) {
+				System.out.println("O codigo do livro é " + l.get(i).codigo);
+				System.out.println("O titulo do livro é " + l.get(i).titulo);
+				System.out.println("O autor do livro é " + l.get(i).autor);
+				System.out.println("O ano do livro é " + l.get(i).ano);
+			}
+		}
 	}
 	
-	void livrosEmprestados() {
+	void livrosEmprestados(ArrayList<Livro> l) {
+		for (int i=0; i<l.size(); i++) {
+			if (!l.get(i).disponivel) {
+				System.out.println("O codigo do livro é " + l.get(i).codigo);
+				System.out.println("O titulo do livro é " + l.get(i).titulo);
+				System.out.println("O autor do livro é " + l.get(i).autor);
+				System.out.println("O ano do livro é " + l.get(i).ano);
+			}
+		}
 		
 	}
 	
