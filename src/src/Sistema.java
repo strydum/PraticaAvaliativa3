@@ -8,17 +8,36 @@ import java.io.BufferedReader;
 import java.io.IOException;
 
 public class Sistema {
+	
 	public static void main(String[] args) {
 	
 	try {
 		BufferedReader rawlivros = new BufferedReader(new FileReader("livros.txt"));
 		BufferedReader rawusuarios = new BufferedReader(new FileReader("usuarios.txt"));
-		File rawemprestimos = new File("emprestimos.txt");
+		BufferedReader rawemprestimos = new BufferedReader(new FileReader("emprestimos.txt"));
+		try {
+			inicializar(rawlivros, rawusuarios, rawemprestimos);
+		}catch(ArquivoInvalidoException e) {
+			System.out.println("Erro na leitura do arquivo ");
+		}
 	}catch(IOException e){
 		System.out.println("Erro");
 	}
 	}
-	
+	static void inicializar(BufferedReader livros, BufferedReader usuarios, BufferedReader emprestimos) throws ArquivoInvalidoException {
+		String line;
+		try {
+		while ((line = livros.readLine()) != null ) {
+			String info[] = line.split(";");
+			for (int i = 0; i<3; i++) {
+				System.out.println(info[0]);
+			}
+		}
+		}catch(IOException e) {
+			throw new ArquivoInvalidoException();
+		}
+		
+	}
 	void cadastrarLivro() {
 		Scanner s = new Scanner(System.in);
 		System.out.println("Digite o codigo do livro ");
@@ -44,7 +63,7 @@ public class Sistema {
 		
 	}
 	
-	ArrayList<Usuario> buscarUsuarioPorId(ArrayList<Usuario> l) {
+	ArrayList<Usuario> buscarUsuarioPorId(ArrayList<Usuario> l) throws UsuarioNaoEncontradoException{
 		Scanner s = new Scanner(System.in);
 		ArrayList<Usuario> r = new ArrayList<Usuario>();
 		System.out.println("Digite o id do(s) usuário(s) pra ser pesquisado ");
@@ -54,12 +73,14 @@ public class Sistema {
 				r.add(l.get(i));
 			}
 		}
-		
+		if (r.size() == 0) {
+			throw new UsuarioNaoEncontradoException();
+		}
 		return r;
 		
 	}
 	
-	ArrayList<Usuario> buscarUsuarioPorNome(ArrayList<Usuario> l) {
+	ArrayList<Usuario> buscarUsuarioPorNome(ArrayList<Usuario> l) throws UsuarioNaoEncontradoException {
 		Scanner s = new Scanner(System.in);
 		ArrayList<Usuario> r = new ArrayList<Usuario>();
 		System.out.println("Digite o nome do(s) usuário(s) pra ser pesquisado ");
@@ -69,12 +90,14 @@ public class Sistema {
 				r.add(l.get(i));
 			}
 		}
-		
+		if (r.size() == 0) {
+			throw new UsuarioNaoEncontradoException();
+		}
 		return r;
 		
 	}
 	
-	ArrayList<Livro> buscarLivroPorCodigo(ArrayList<Livro> l) {
+	ArrayList<Livro> buscarLivroPorCodigo(ArrayList<Livro> l) throws LivroNaoEncontradoException{
 		Scanner s = new Scanner(System.in);
 		ArrayList<Livro> r = new ArrayList<Livro>();
 		System.out.println("Digite o codigo do(s) livro(s) pra ser pesquisado ");
@@ -84,12 +107,14 @@ public class Sistema {
 				r.add(l.get(i));
 			}
 		}
-		
+		if (r.size() == 0) {
+			throw new LivroNaoEncontradoException();
+		}
 		return r;
 		
 	}
 	
-	ArrayList<Livro> buscarLivroPorAutor(ArrayList<Livro> l) {
+	ArrayList<Livro> buscarLivroPorAutor(ArrayList<Livro> l) throws LivroNaoEncontradoException{
 		Scanner s = new Scanner(System.in);
 		ArrayList<Livro> r = new ArrayList<Livro>();
 		System.out.println("Digite o nome do autor do(s) livro(s) pra ser pesquisado ");
@@ -99,8 +124,14 @@ public class Sistema {
 				r.add(l.get(i));
 			}
 		}
-		
+		if (r.size() == 0) {
+			throw new LivroNaoEncontradoException();
+		}
 		return r;
+		
+	}
+	
+	void realizarEmprestimo(Usuario u, Livro l) {
 		
 	}
 	
@@ -137,7 +168,16 @@ public class Sistema {
 		
 	}
 	
-	void livrosEmprestadosPorUsuario(Usuario a) {
+	void livrosEmprestadosPorUsuario(Usuario a, ArrayList<Emprestimo> e) {
+		for (int i = 0; i<e.size(); i++) {
+			if (e.get(i).usuario.equals((a))) {
+				System.out.println("Os livros emprestados pelo usuários foram: ");
+				System.out.println("Codigo do livro" + e.get(i).livro.codigo);
+				System.out.println("Titulo do livro" + e.get(i).livro.titulo);
+				System.out.println("Autor do livro" + e.get(i).livro.autor);
+				System.out.println("Ano do livro" + e.get(i).livro.ano);
+			}
+		}
 		
 	}
 }

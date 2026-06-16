@@ -7,5 +7,4 @@ public class Emprestimo {
 	Livro livro;
 	Date dataEmprestimo;
 	Date dataPrevista;
-	
 }
