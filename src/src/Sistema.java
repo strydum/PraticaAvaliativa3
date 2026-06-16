@@ -9,9 +9,9 @@ import java.io.IOException;
 
 public class Sistema {
 	public static void main(String[] args) throws ArquivoInvalidoException {
-	ArrayList<Usuario> usuarios;
-	ArrayList<Livro> livros;
-	ArrayList<Emprestimo> emprestimos;
+	ArrayList<Usuario> usuarios = null;
+	ArrayList<Livro> livros = null;
+	ArrayList<Emprestimo> emprestimos = null;
 	System.out.println("Teste");
 	try {
 		BufferedReader rawlivros = new BufferedReader(new FileReader("livros.txt"));
@@ -20,7 +20,8 @@ public class Sistema {
 		String line;
 			while ((line = rawlivros.readLine()) != null ) {
 				String info[] = line.split(";");
-				Livro l = new Livro(Integer.parseInt(info[0]), info[1], info[2]);
+				Livro l = new Livro(Integer.parseInt(info[0]), info[1], info[2], Integer.parseInt(info[3]), Boolean.parseBoolean(info[4]));
+				livros.add(l);
 			}while ((line = rawusuarios.readLine()) != null ) {
 				String info[] = line.split(";");
 				Usuario u = new Usuario(Integer.parseInt(info[0]), info[1], info[2]);
@@ -45,7 +46,7 @@ public class Sistema {
 		String autor = s.nextLine();
 		System.out.println("Digite o ano do livro ");
 		int ano = s.nextInt();
-		Livro novo = new Livro(codigo, titulo, autor, ano);
+		Livro novo = new Livro(codigo, titulo, autor, ano, true);
 	}
 	
 	void cadastrarUsuario() {
