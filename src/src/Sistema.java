@@ -8,35 +8,32 @@ import java.io.BufferedReader;
 import java.io.IOException;
 
 public class Sistema {
-	
-	public static void main(String[] args) {
-	
+	public static void main(String[] args) throws ArquivoInvalidoException {
+	ArrayList<Usuario> usuarios;
+	ArrayList<Livro> livros;
+	ArrayList<Emprestimo> emprestimos;
+	System.out.println("Teste");
 	try {
 		BufferedReader rawlivros = new BufferedReader(new FileReader("livros.txt"));
 		BufferedReader rawusuarios = new BufferedReader(new FileReader("usuarios.txt"));
 		BufferedReader rawemprestimos = new BufferedReader(new FileReader("emprestimos.txt"));
-		try {
-			inicializar(rawlivros, rawusuarios, rawemprestimos);
-		}catch(ArquivoInvalidoException e) {
-			System.out.println("Erro na leitura do arquivo ");
-		}
-	}catch(IOException e){
-		System.out.println("Erro");
-	}
-	}
-	static void inicializar(BufferedReader livros, BufferedReader usuarios, BufferedReader emprestimos) throws ArquivoInvalidoException {
 		String line;
-		try {
-		while ((line = livros.readLine()) != null ) {
-			String info[] = line.split(";");
-			for (int i = 0; i<3; i++) {
-				System.out.println(info[0]);
+			while ((line = rawlivros.readLine()) != null ) {
+				String info[] = line.split(";");
+				Livro l = new Livro(Integer.parseInt(info[0]), info[1], info[2]);
+			}while ((line = rawusuarios.readLine()) != null ) {
+				String info[] = line.split(";");
+				Usuario u = new Usuario(Integer.parseInt(info[0]), info[1], info[2]);
+				usuarios.add(u);
+			}while ((line = rawemprestimos.readLine()) != null ) {
+				String info[] = line.split(";");
+				for (int i = 0; i<3; i++) {
+					System.out.println(info[i]);
+				}
 			}
-		}
-		}catch(IOException e) {
-			throw new ArquivoInvalidoException();
-		}
-		
+	}catch(IOException e){
+		throw new ArquivoInvalidoException();
+	}
 	}
 	void cadastrarLivro() {
 		Scanner s = new Scanner(System.in);
